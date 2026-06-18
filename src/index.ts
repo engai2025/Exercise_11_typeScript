@@ -1,21 +1,14 @@
 import express from "express";
-
-import { loginUser } from "./controllers/loginUser";
-import { getProducts } from "./controllers/getProducts";
-import { updateProduct } from "./controllers/updateProduct";
+import goodbyeRoutes from "./routes/goodbyeRoutes";
 
 const app = express();
 
 app.use(express.json());
 
- 
-app.post("/login", loginUser);
+app.use("/", goodbyeRoutes);
 
- 
-app.get("/products", getProducts);
- 
-app.put("/products/:id", updateProduct);
+const PORT = 3000;
 
-app.listen(3000, () => {
-  console.log("Server running on port 3000");
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
