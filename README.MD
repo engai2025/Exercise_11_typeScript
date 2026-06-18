@@ -1,5 +1,5 @@
 ﻿ 
-## TypeScript Exercise 11
+## TypeScript Exercise 12
  
   
   ## Developer Name: Eng Abdirahman Ai
@@ -10,7 +10,7 @@
   
   ***
   
-  [GitHub Link](https://github.com/engai2025/Exercise_11_typeScript)
+  [GitHub Link](https://github.com/engai2025/Exercise_12_typeScript)
   
   ***
   ## Code
@@ -20,79 +20,129 @@
  
   
  import express from "express";
-import goodbyeRoutes from "./routes/goodbyeRoutes";
+
+import { loginUser } from "./controllers/loginUser";
+import { getProducts } from "./controllers/getProducts";
+import { updateProduct } from "./controllers/updateProduct";
 
 const app = express();
 
 app.use(express.json());
 
-app.use("/", goodbyeRoutes);
+ 
+app.post("/login", loginUser);
 
-const PORT = 3000;
+ 
+app.get("/products", getProducts);
+ 
+app.put("/products/:id", updateProduct);
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+app.listen(3000, () => {
+  console.log("Server running on port 3000");
 });
-
  
 
 
   ```
   ***
  
-## goodbycontroller.tsx 
+## getProducts.ts
   ***
   ```typeScript
 
  
 
- import { Response } from "express";
-import { GoodbyeRequest } from "../types/request";
+ import { Request, Response } from "express";
+import { ProductQuery } from "../types/ProductQuery";
 
-export const sayGoodbye = (
-  req: GoodbyeRequest,
+export const getProducts = (
+  req: Request<{}, {}, {}, ProductQuery>,
   res: Response
 ): void => {
-  const { name } = req.query;
-
-  if (!name || typeof name !== "string") {
-    res.status(400).json({
-      error: "name query parameter is required and must be a string",
-    });
-    return;
-  }
+  const page = Number(req.query.page) || 1;
+  const limit = Number(req.query.limit) || 10;
 
   res.status(200).json({
-    hey: `Goodbye, ${name}`,
+    message: `Page ${page} with ${limit} items`
   });
 };
 
 ```
 ***
 
-  ## goodbyRoutes.tsx 
+  ## loginUser.ts
   ***
   ```typeScript
   
- import { Router } from "express";
-import { sayGoodbye } from "../controllers/goodbyeController";
+  import { Request, Response } from "express";
+import { LoginBody } from "../types/LoginBody";
 
-const router = Router();
+export const loginUser = (
+  req: Request<{}, {}, LoginBody>,
+  res: Response
+): void => {
+  const { email, password } = req.body;
 
-router.get("/goodbye", sayGoodbye);
+  if (!email || !password) {
+    res.status(400).json({
+      message: "Email and Password are required"
+    });
+    return;
+  }
 
-export default router;
+  res.status(200).json({
+    message: "Login Successful",
+    email
+  });
+};
 ```
 ***
 
-  
-  
+   ## updateProduct.ts
   ***
+  ```typeScript 
+   import { Request, Response } from "express";
+
+import { ProductParams } from "../types/ProductParams";
+import { UpdateProductBody } from "../types/UpdateProductBody";
+
+export const updateProduct = (
+  req: Request<ProductParams, {}, UpdateProductBody>,
+  res: Response
+): void => {
+  const { id } = req.params;
+  const { name, price } = req.body;
+
+  res.status(200).json({
+    productId: id,
+    name,
+    price
+  });
+};
+
+```
+  ***
+
 ## Output 1
   
   ***
  
-  ![Output The Code](/src/result.png)
+  ![Output The Code](/src/output1.png)
+
+
+  ## Output 2
+  
+  ***
+  ![Output The Code](/src/output2.png)
+
+
+  ## Output 3
+  
+  ***
+
+  ![Output The Code](/src/output3.png)
+
+
  
  
    
@@ -111,7 +161,7 @@ export default router;
   
   | Programming Language | Framework | Database |
   |:--------------------|:----------|:---------|
-  |  TypeScript|         0  |       0 |
+  |  TypeScript |         Express  |       0 |
   
   ***
   
